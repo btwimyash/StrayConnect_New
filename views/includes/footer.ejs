@@ -1,0 +1,177 @@
+<style>
+  .footer-wrapper {
+  background: #4C8C4C;
+  color: #FFF5E6;
+  margin-top: auto;
+}
+
+.footer-wrapper a {
+  color: #FFF5E6;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-wrapper a:hover {
+  color: #FFA54F;
+}
+
+.logo-circle {
+  width: 100px;
+  height: 100px;
+  background: #e7e1dd;
+  border-radius: 50%;
+  padding: 15px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.logo-circle img {
+  height: 55px;
+  width: auto;
+}
+
+.logo-circle:hover {
+  transform: scale(1.05);
+}
+
+.social-link {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.social-link:hover {
+  transform: scale(1.2);
+}
+
+.quick-link {
+  padding: 0.3rem 0;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.quick-link:hover {
+  transform: translateX(10px);
+}
+
+.contact-info {
+  opacity: 0.9;
+  margin-bottom: 0.3rem;
+}
+
+.contact-info i {
+  color: #FFA54F;
+  width: 24px;
+}
+
+.copyright {
+  background: #98BA98;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  color: #333333;
+  text-align: center;
+}
+
+.footer-wrapper .row {
+  justify-content: space-evenly;
+  text-align: center;
+}
+
+.footer-wrapper .col-md-4 {
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quick-link {
+  text-align: center;
+  display: block;
+  width: 100%;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+
+</style>
+
+
+
+<footer class="footer-wrapper main-footer">
+  <div class="container py-3">
+    <div class="row g-4">
+      <!-- Logo and About -->
+      <div class="col-md-4 text-center">
+        <div class="d-flex justify-content-center">
+          <div class="logo-circle">
+            <img src="/Assets/icon.png" alt="StrayConnect Logo">
+          </div>
+        </div>
+        <h3 class="fs-4 mb-2">StrayConnect</h3>
+        <p class="mb-3">Connecting hearts and paws. Every stray deserves a story with a happy ending.</p>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="#" class="social-link">
+            <i class="fa-brands fa-square-facebook"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fa-brands fa-square-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 px-md-5">
+        <h3 class="fs-4 mb-2">Quick Links</h3>
+        <a href="/listings/new">
+          <i class="fas fa-paw me-2"></i>
+          Report a Stray
+        </a>
+        <a href="#" class="quick-link">
+          <i class="fas fa-heart me-2"></i>
+          Adopt a Pet
+        </a>
+        <a href="#" class="quick-link">
+          <i class="fas fa-hands-helping me-2"></i>
+          NGO Partnership
+        </a>
+        <a href="/policy" class="/policy">
+          <i class="fas fa-donate me-2"></i>
+          Privacy and Policies
+        </a>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-4">
+        <h3 class="fs-4 mb-2">Contact</h3>
+        <div class="contact-info">
+          <i class="fas fa-envelope"></i>
+          help@strayconnect.org
+        </div>
+        <div class="contact-info">
+          <i class="fas fa-phone"></i>
+          Emergency: +91 XXXX XXXX
+        </div>
+        <div class="contact-info">
+          <i class="fas fa-headset"></i>
+          24/7 Helpline Available
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © 2025 StrayConnect | Every Tail Has a Tale
+  </div>
+</footer>

@@ -1,0 +1,217 @@
+*{
+    font-family: "Montserrat", serif;
+}
+
+body{
+    padding-top: 90px;
+
+}
+
+
+/* animal-rescue page */
+.hover-effect {
+    transition: transform 0.2s ease-in-out;
+  }
+  
+  .hover-effect:hover {
+    transform: translateY(-5px);
+  }
+  
+  .card {
+    border: none;
+    border-radius: 15px;
+  }
+  
+  .card-img-top {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+  }
+
+
+
+  
+
+/* report animal page */
+.rescue-form {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: #FFF5E6; /* Cream background */
+}
+
+.rescue-form__container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.rescue-form__wrapper {
+  padding: 1rem;
+}
+
+.rescue-form__card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.rescue-form__header {
+  background: #4C8C4C; /* Earth Green */
+  color: #FFF5E6; /* Cream text */
+  padding: 2rem;
+  text-align: center;
+}
+
+.rescue-form__logo {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.rescue-form__title {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.rescue-form__subtitle {
+  opacity: 0.9;
+}
+
+.rescue-form__body {
+  padding: 2rem;
+}
+
+.rescue-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rescue-form__field {
+  margin-bottom: 1.5rem;
+}
+
+.rescue-form__field--half {
+  width: 100%;
+}
+
+.rescue-form__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #333333; /* Dark Gray */
+  font-weight: 500;
+}
+
+.rescue-form__input-group {
+  position: relative;
+}
+
+.rescue-form__icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8B5E3C; /* Warm Brown */
+}
+
+.rescue-form__input,
+.rescue-form__textarea,
+.rescue-form__select {
+  width: 100%;
+  padding: 0.8rem;
+  padding-left: 2.5rem;
+  border: 2px solid #98BA98; /* Light Sage */
+  border-radius: 8px;
+  transition: border-color 0.3s ease;
+}
+
+.rescue-form__textarea {
+  padding-left: 0.8rem;
+  resize: vertical;
+}
+
+.rescue-form__input:focus,
+.rescue-form__textarea:focus,
+.rescue-form__select:focus {
+  outline: none;
+  border-color: #4C8C4C; /* Earth Green */
+}
+
+.rescue-form__select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%234C8C4C' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+.rescue-form__option--high {
+  color: #e74c3c;
+}
+
+.rescue-form__option--medium {
+  color: #f39c12;
+}
+
+.rescue-form__option--low {
+  color: #27ae60;
+}
+
+.rescue-form__button {
+  background: #8B5E3C; /* Warm Brown */
+  color: #FFF5E6; /* Cream text */
+  border: none;
+  border-radius: 8px;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+
+.rescue-form__button:hover {
+  background: #4C8C4C; /* Earth Green */
+}
+
+.rescue-form__button-icon {
+  font-size: 1.2rem;
+}
+
+/* Validation Styles */
+.was-validated .rescue-form__input:invalid,
+.was-validated .rescue-form__textarea:invalid,
+.was-validated .rescue-form__select:invalid {
+  border-color: #e74c3c;
+}
+
+.was-validated .rescue-form__input:valid,
+.was-validated .rescue-form__textarea:valid,
+.was-validated .rescue-form__select:valid {
+  border-color: #27ae60;
+}
+
+@media (max-width: 768px) {
+  .rescue-form__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* footer supplementry  */
+html, body {
+  min-height: 100vh;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+

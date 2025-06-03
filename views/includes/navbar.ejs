@@ -1,0 +1,274 @@
+<nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings">
+      <img src="/Assets/logo.png" alt="StrayConnect" height="60" />
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent"
+      aria-controls="navbarContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-medium">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/home">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/listings">Animals in Need</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/listings/new">Report</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            More
+          </a>
+          <ul class="dropdown-menu custom-dropdown">
+            <li><a class="dropdown-item" href="/About">About Us</a></li>
+            <li><a class="dropdown-item" href="/userManual">User Manual</a></li>
+            <li><a class="dropdown-item" href="/donate">Donate</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center">
+        <form class="d-flex me-3" action="/listings/search" method="GET">
+          <input
+            class="form-control custom-search me-2"
+            type="search"
+            name="q"
+            placeholder="Search animals..."
+            aria-label="Search"
+            value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+          />
+          <button class="btn custom-search-btn" type="submit">
+            <i class="fas fa-search"></i>
+          </button>
+        </form>
+        <div class="d-flex gap-2">
+          <% if (locals.user) { %>
+            <a href="/logout" class="btn custom-nav-btn">
+              <i class="fas fa-sign-out-alt"></i>
+              Logout
+            </a>
+          <% } else { %>
+            <a href="/login" class="btn custom-nav-btn">
+              <i class="fas fa-sign-in-alt"></i>
+              Login
+            </a>
+            <a href="/signup" class="btn custom-nav-btn--primary">
+              <i class="fas fa-user-plus"></i>
+              Sign Up
+            </a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .custom-navbar {
+    background-color: #2D3436 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .navbar-brand img {
+    padding: 5px 0;
+    max-height: 60px;
+    width: auto;
+    transition: transform 0.3s ease;
+  }
+
+  .navbar-brand img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Base nav link styles */
+  .custom-navbar .navbar-nav .nav-link {
+    color: #e5e5e5 !important;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: normal;
+  }
+
+  /* Individual active states for each nav item */
+  .custom-navbar
+    .navbar-nav
+    .nav-item:has(.nav-link[href="/home"]).active
+    .nav-link,
+  .custom-navbar
+    .navbar-nav
+    .nav-item:has(.nav-link[href="/listings"]).active
+    .nav-link,
+  .custom-navbar
+    .navbar-nav
+    .nav-item:has(.nav-link[href="/listings/new"]).active
+    .nav-link,
+  .custom-navbar
+    .navbar-nav
+    .nav-item:has(.nav-link[href="/About"]).active
+    .nav-link,
+  .custom-navbar
+    .navbar-nav
+    .nav-item:has(.nav-link[href="/userManual"]).active
+    .nav-link,
+  .custom-navbar
+    .navbar-nav
+    .nav-item:has(.nav-link[href="/donate"]).active
+    .nav-link {
+    color: #ff7f50 !important;
+    font-weight: 600;
+  }
+
+  /* Hover effect for nav links */
+  .custom-navbar .navbar-nav .nav-link:hover {
+    color: #ff7f50 !important;
+    transform: translateY(-1px);
+  }
+
+  /* Dropdown styles */
+  .custom-dropdown {
+    background-color: #2D3436;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 0.5rem 0;
+    min-width: 200px;
+  }
+
+  .custom-dropdown .dropdown-item {
+    color: #e5e5e5;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .custom-dropdown .dropdown-item:hover {
+    background-color: #ff7f50;
+    color: #fff;
+    transform: translateX(5px);
+  }
+
+  /* Search bar styles */
+  .custom-search {
+    background-color: #2D3436;
+    border: 1px solid #ff7f50;
+    color: #e5e5e5;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    width: 250px;
+    transition: all 0.3s ease;
+  }
+
+  .custom-search:focus {
+    background-color: #2D3436;
+    border-color: #ff7f50;
+    color: #e5e5e5;
+    box-shadow: 0 0 0 0.2rem rgba(255, 127, 80, 0.25);
+  }
+
+  .custom-search::placeholder {
+    color: #a0a0a0;
+  }
+
+  /* Search button styles */
+  .custom-search-btn {
+    background-color: #ff7f50;
+    border: none;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+  }
+
+  .custom-search-btn:hover {
+    background-color: #ff6b3d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 127, 80, 0.3);
+  }
+
+  .custom-search-btn i {
+    font-size: 1.1rem;
+  }
+
+  /* Login/Signup button styles */
+  .custom-nav-btn {
+    background-color: transparent;
+    border: 2px solid #ff7f50;
+    color: #ff7f50;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .custom-nav-btn:hover {
+    background-color: #ff7f50;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 127, 80, 0.3);
+  }
+
+  .custom-nav-btn--primary {
+    background-color: #ff7f50;
+    border: none;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .custom-nav-btn--primary:hover {
+    background-color: #ff6b3d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 127, 80, 0.3);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 991px) {
+    .custom-search {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .custom-search-btn {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .d-flex.gap-2 {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .custom-nav-btn,
+    .custom-nav-btn--primary {
+      flex: 1;
+      text-align: center;
+      justify-content: center;
+    }
+  }
+</style>

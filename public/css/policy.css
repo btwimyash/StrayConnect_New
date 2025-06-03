@@ -1,0 +1,349 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap");
+
+:root {
+  --primary-clr: #3d8b3d;
+  --secondary-clr: #f8f9fa;
+  --white: #fff;
+  --text-clr: #464646;
+  --tabs-list-bg-clr: #f8f9fa;
+  --btn-hvr: #2d662d;
+  --border-clr: #e9ecef;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+}
+
+body {
+  padding-top: 60px;
+  font-family: "Montserrat", sans-serif;
+  background: #f1f1f1;
+  font-size: 15px;
+  color: var(--text-clr);
+}
+
+.flex_align_justify {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wrapper {
+  min-height: 100vh;
+  padding: 0 20px;
+}
+
+.tc_wrap {
+  width: 1100px;
+  max-width: 100%;
+  height: 600px;
+  background: var(--white);
+  display: flex;
+  border-radius: 8px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.tc_wrap .tabs_list {
+  width: 200px;
+  background: var(--tabs-list-bg-clr);
+  height: 100%;
+  border-right: 1px solid var(--border-clr);
+}
+
+.tc_wrap .tabs_content {
+  width: calc(100% - 200px);
+  padding: 0 30px;
+  height: 100%;
+}
+
+.tc_wrap .tabs_content .tab_head,
+.tc_wrap .tabs_content .tab_foot {
+  color: var(--primary-clr);
+  padding: 25px 0;
+  height: 70px;
+}
+
+.tc_wrap .tabs_content .tab_head {
+  text-align: center;
+  border-bottom: 1px solid var(--border-clr);
+}
+
+.tab_head{
+  margin-left: 1rem;
+}
+
+.tc_wrap .tabs_content .tab_body {
+  height: calc(100% - 140px);
+  overflow: auto;
+  padding: 20px 0;
+}
+
+.tc_wrap .tabs_list ul {
+  padding: 70px 20px;
+  text-align: right;
+}
+
+.tc_wrap .tabs_list ul li {
+  padding: 12px 15px;
+  position: relative;
+  margin-bottom: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  color: #666;
+}
+
+.tc_wrap .tabs_list ul li:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -1px;
+  width: 3px;
+  height: 100%;
+  background: var(--primary-clr);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.tc_wrap .tabs_list ul li.active,
+.tc_wrap .tabs_list ul li:hover {
+  color: var(--primary-clr);
+  background: rgba(61, 139, 61, 0.05);
+}
+
+.tc_wrap .tabs_list ul li.active:before {
+  opacity: 1;
+}
+
+.tc_wrap .tabs_content .tab_body .tab_item h3 {
+  padding-top: 10px;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 20px;
+}
+
+.tc_wrap .tabs_content .tab_body .tab_item p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+  color: #666;
+}
+
+.tc_wrap .tabs_content .tab_body .tab_item.active {
+  display: block !important;
+}
+
+.tc_wrap .tabs_content .tab_foot button {
+  width: 140px;
+  padding: 8px 15px;
+  background: transparent;
+  border: 1px solid;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.tc_wrap .tabs_content .tab_foot button.decline {
+  margin-right: 15px;
+  border-color: #dee2e6;
+  color: #666;
+}
+
+.tc_wrap .tabs_content .tab_foot button.agree {
+  background: var(--primary-clr);
+  border-color: var(--primary-clr);
+  color: var(--white);
+}
+
+.tc_wrap .tabs_content .tab_foot button.decline:hover {
+  background: #f8f9fa;
+  border-color: #ccc;
+}
+
+.tc_wrap .tabs_content .tab_foot button.agree:hover {
+  background: var(--btn-hvr);
+  border-color: var(--btn-hvr);
+}
+
+/* Custom scrollbar */
+.tab_body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tab_body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.tab_body::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.tab_body::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Media Queries and Responsive Styles - Add these to the end of your existing CSS */
+@media screen and (max-width: 768px) {
+    .tc_wrap {
+        flex-direction: column;
+        height: auto;
+        min-height: 600px;
+    }
+
+    .tc_wrap .tabs_list {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-clr);
+    }
+
+    .tc_wrap .tabs_content {
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .tc_wrap .tabs_list ul {
+        padding: 10px;
+        text-align: left;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .tc_wrap .tabs_list ul li {
+        padding: 8px 12px;
+        margin-bottom: 5px;
+        text-align: center;
+        flex: 1 1 auto;
+        min-width: 150px;
+        border-radius: 4px;
+    }
+
+    .tc_wrap .tabs_list ul li:before {
+        width: 100%;
+        height: 3px;
+        top: auto;
+        bottom: -1px;
+        right: 0;
+    }
+
+    .tc_wrap .tabs_content .tab_head {
+        padding: 15px 0;
+        height: auto;
+    }
+
+    .tc_wrap .tabs_content .tab_body {
+        height: auto;
+        max-height: 70vh;
+        padding: 15px 0;
+    }
+
+    .tab_head h2 {
+        font-size: 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .wrapper {
+        padding: 10px;
+    }
+
+    .tc_wrap .tabs_list ul li {
+        min-width: 100%;
+    }
+
+    .tc_wrap .tabs_content {
+        padding: 0 10px;
+    }
+
+    .tc_wrap .tabs_content .tab_body .tab_item h3 {
+        font-size: 18px;
+    }
+
+    .tc_wrap .tabs_content .tab_foot button {
+        width: 120px;
+        font-size: 14px;
+    }
+}
+
+/* Add responsive styles for the content */
+.tab_item ul {
+    padding-left: 20px;
+}
+
+.tab_item ul li {
+    margin-bottom: 10px;
+}
+
+.tab_item img,
+.tab_item video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Create mobile select dropdown - will be handled by JavaScript */
+.tab_select {
+    display: none;
+    width: 100%;
+    padding: 10px;
+    margin: 10px;
+    border: 1px solid var(--border-clr);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--text-clr);
+    font-family: "Montserrat", sans-serif;
+}
+
+@media screen and (max-width: 640px) {
+    .tabs_list ul {
+        display: none;
+    }
+
+    .tab_select {
+        display: block;
+    }
+}
+
+/* Add these rules to your existing CSS without modifying current styles */
+@media screen and (max-width: 768px) {
+  .tc_wrap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tc_wrap .tabs_list {
+    width: 100%; /* Full width on mobile */
+  }
+
+  .tc_wrap .tabs_content {
+    width: 100%; /* Full width on mobile */
+  }
+
+  .tc_wrap .tabs_list ul li:before {
+    width: 100%;
+    height: 3px;
+    top: auto;
+    bottom: 0;
+    right: 0;
+  }
+
+  .tab_head {
+    margin-left: 0; /* Remove left margin on mobile */
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .wrapper {
+    padding: 10px;
+  }
+
+  /* Ensure content is readable on small screens */
+  .tc_wrap .tabs_content .tab_body {
+    padding: 15px 10px;
+  }
+}

@@ -1,0 +1,59 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="container py-4">
+  <h1 class="text-center mb-5 display-4 fw-medium">Animal Rescue Listings</h1>
+  <div class="row g-4">
+    <% if (allListings && allListings.length > 0) { %>
+      <% allListings.forEach(listing => { %>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow hover-effect">
+            <div class="position-relative">
+              <% if (listing.image) { %>
+                <img src="<%= listing.image %>" alt="<%= listing.animalType %>" class="card-img-top object-fit-cover" style="height: 200px;">
+              <% } else { %>
+                <img src="/images/default-animal.jpg" alt="Default Image" class="card-img-top object-fit-cover" style="height: 200px;">
+              <% } %>
+              <% if (listing.urgencyLevel) { %>
+                <span class="position-absolute top-0 end-0 badge rounded-pill <%= listing.urgencyLevel.toLowerCase() === 'high' ? 'bg-danger' : listing.urgencyLevel.toLowerCase() === 'medium' ? 'bg-warning' : 'bg-info' %> m-2">
+                  <%= listing.urgencyLevel.toUpperCase() %>
+                </span>
+              <% } %>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title"><%= listing.animalType %></h5>
+              <p class="card-text"><i class="bi bi-geo-alt-fill"></i> <%= listing.location %></p>
+              <p class="card-text"><%= listing.description.substring(0, 100) %>...</p>
+              <!-- <a href="/listings/<%= listing._id %>" class="btn btn-primary">View Details</a> -->
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+</div>
+
+<style>
+  body {
+    background-color: #fff5e6;
+  }
+  .hover-effect {
+    transition: transform 0.2s;
+  }
+
+  .hover-effect:hover {
+    transform: translateY(-5px);
+  }
+
+  .card {
+    color: inherit;
+  }
+
+  .text-decoration-none:hover {
+    text-decoration: none;
+  }
+
+  .object-fit-cover {
+    object-fit: cover;
+    width: 100%;
+  }
+</style>

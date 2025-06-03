@@ -1,0 +1,189 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="rescue-form">
+  <div class="rescue-form__container">
+    <div class="rescue-form__wrapper">
+      <div class="rescue-form__card">
+        <div class="rescue-form__header">
+          <div class="rescue-form__logo">🐾</div>
+          <h2 class="rescue-form__title">Report Animal in Need</h2>
+          <p class="rescue-form__subtitle">Help us locate and rescue animals in distress</p>
+        </div>
+        
+        <div class="rescue-form__body">
+          <form action="/listings" method="post" class="needs-validation" novalidate enctype="multipart/form-data" id="listingForm">
+            <div class="rescue-form__grid">
+              <div class="rescue-form__field rescue-form__field--half">
+                <label class="rescue-form__label">Animal Type</label>
+                <div class="rescue-form__input-group">
+                  <span class="rescue-form__icon">
+                    <i class="bi bi-star-fill"></i>
+                  </span>
+                  <input 
+                    type="text" 
+                    class="rescue-form__input form-control"
+                    name="listing[animalType]" 
+                    placeholder="e.g., Dog, Cat, Bird" 
+                    required
+                    id="animalType"
+                  >
+                  <div class="invalid-feedback">
+                    Enter a valid Animal-type
+                  </div>
+                </div>
+              </div>
+
+              <div class="rescue-form__field rescue-form__field--half">
+                <label class="rescue-form__label">Location</label>
+                <div class="rescue-form__input-group">
+                  <span class="rescue-form__icon">
+                    <i class="bi bi-geo-alt-fill"></i>
+                  </span>
+                  <input 
+                    type="text" 
+                    class="rescue-form__input form-control"
+                    name="listing[location]" 
+                    placeholder="Enter location details" 
+                    required
+                    id="location"
+                  >
+                  <div class="invalid-feedback">
+                    Enter a valid location
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rescue-form__field">
+              <label class="rescue-form__label">Contact Information</label>
+              <div class="rescue-form__input-group">
+                <span class="rescue-form__icon">
+                  <i class="bi bi-telephone-fill"></i>
+                </span>
+                <input 
+                  type="tel" 
+                  class="rescue-form__input form-control"
+                  name="listing[contactInfo]" 
+                  placeholder="Your contact number" 
+                  pattern="[0-9]{10}"
+                  title="Please enter a 10-digit phone number"
+                  required
+                  id="contactInfo"
+                >
+                <div class="invalid-feedback">
+                  Contact Invalid
+                </div>
+              </div>
+            </div>
+
+            <div class="rescue-form__field">
+              <label class="rescue-form__label">Image Upload</label>
+              <div class="rescue-form__input-group">
+                <span class="rescue-form__icon">
+                  <i class="bi bi-image-fill"></i>
+                </span>
+                <input 
+                  type="file" 
+                  class="rescue-form__input form-control"
+                  name="image"
+                  accept="image/*"
+                  required
+                  id="image"
+                >
+                <div class="invalid-feedback">
+                  Please upload an image
+                </div>
+              </div>
+            </div>
+
+            <div class="rescue-form__field">
+              <label class="rescue-form__label">Description</label>
+              <textarea 
+                class="rescue-form__textarea"
+                name="listing[description]" 
+                rows="3" 
+                placeholder="Describe the animal's condition"
+                required
+                id="description"
+              ></textarea>
+              <div class="invalid-feedback">
+                Write description
+              </div>
+            </div>
+
+            <div class="rescue-form__grid">
+              <div class="rescue-form__field rescue-form__field--half">
+                <label class="rescue-form__label">Urgency Level</label>
+                <select 
+                  class="rescue-form__select"
+                  name="listing[urgencyLevel]" 
+                  required
+                  id="urgencyLevel"
+                >
+                  <option value="" disabled selected>Select urgency level</option>
+                  <option value="High" class="rescue-form__option--high">High</option>
+                  <option value="Medium" class="rescue-form__option--medium">Medium</option>
+                  <option value="Low" class="rescue-form__option--low">Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rescue-form__submit">
+              <button type="submit" class="rescue-form__button" id="submitButton">
+                <i class="bi bi-send-fill rescue-form__button-icon"></i>
+                <span>Submit Report</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('listingForm').addEventListener('submit', function(e) {
+    console.log('Form submission started');
+    
+    // Get form values
+    const animalType = document.getElementById('animalType').value;
+    const location = document.getElementById('location').value;
+    const contactInfo = document.getElementById('contactInfo').value;
+    const image = document.getElementById('image').files[0];
+    const description = document.getElementById('description').value;
+    const urgencyLevel = document.getElementById('urgencyLevel').value;
+
+    console.log('Form values:', {
+        animalType,
+        location,
+        contactInfo,
+        image: image ? image.name : 'No image',
+        description,
+        urgencyLevel
+    });
+
+    // Validate contact number
+    if (!/^\d{10}$/.test(contactInfo)) {
+        e.preventDefault();
+        alert('Please enter a valid 10-digit phone number');
+        return;
+    }
+
+    // Validate urgency level
+    if (!urgencyLevel) {
+        e.preventDefault();
+        alert('Please select an urgency level');
+        return;
+    }
+
+    // Validate image
+    if (!image) {
+        e.preventDefault();
+        alert('Please upload an image');
+        return;
+    }
+
+    console.log('Form validation passed, submitting...');
+});
+</script>
+
